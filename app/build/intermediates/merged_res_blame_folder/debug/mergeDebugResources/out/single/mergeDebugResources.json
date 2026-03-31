@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-debug-4:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-main-6:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-debug-4:\\layout_activity_outbox.xml.flat",
+        "source": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-main-6:\\layout\\activity_outbox.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-debug-4:\\layout_activity_failed_queue.xml.flat",
+        "source": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-main-6:\\layout\\activity_failed_queue.xml"
+    },
+    {
+        "merged": "com.example.smsforwarder.app-debug-4:/layout_activity_main.xml.flat",
+        "source": "com.example.smsforwarder.app-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-debug-4:\\menu_menu_main.xml.flat",
+        "source": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-main-6:\\menu\\menu_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-debug-4:\\layout_activity_settings.xml.flat",
+        "source": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-main-6:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-debug-4:\\layout_item_outbox.xml.flat",
+        "source": "C:\\Users\\DELL USER\\.gradle\\daemon\\9.0.0\\com.example.smsforwarder.app-main-6:\\layout\\item_outbox.xml"
+    }
+]

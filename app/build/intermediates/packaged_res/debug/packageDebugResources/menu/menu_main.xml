@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<item
+		android:id="@+id/action_settings"
+		android:title="Settings"
+		android:icon="@android:drawable/ic_menu_preferences"
+		android:showAsAction="always" />
+	<item
+		android:id="@+id/action_start"
+		android:title="Start"
+		android:icon="@android:drawable/ic_media_play"
+		android:showAsAction="ifRoom" />
+	<item
+		android:id="@+id/action_stop"
+		android:title="Stop"
+		android:icon="@android:drawable/ic_media_pause"
+		android:showAsAction="ifRoom" />
+	<item
+		android:id="@+id/action_outbox"
+		android:title="Outbox"
+		android:icon="@android:drawable/ic_menu_agenda"
+		android:showAsAction="always" />
+</menu>

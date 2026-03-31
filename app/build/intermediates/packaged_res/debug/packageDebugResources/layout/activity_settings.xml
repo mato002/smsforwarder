@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:padding="16dp">
+
+		<com.google.android.material.appbar.MaterialToolbar
+			android:id="@+id/topAppBarSettings"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:title="@string/settings_title" />
+
+		<com.google.android.material.card.MaterialCardView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="16dp">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:padding="12dp">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/webhook_config_title"
+					android:textStyle="bold" />
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:id="@+id/inputLayoutEndpoint"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editEndpoint"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/endpoint_label" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:id="@+id/inputLayoutHeaderName"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editHeaderName"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/header_name_label" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:id="@+id/inputLayoutHeaderValue"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editHeaderValue"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/header_value_label" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnSaveWebhookConfig"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="@string/save_webhook_config" />
+
+				<View
+					android:layout_width="match_parent"
+					android:layout_height="1dp"
+					android:layout_marginTop="12dp"
+					android:background="#22000000" />
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="12dp"
+					android:text="@string/api_key_masked_label"
+					android:textStyle="bold" />
+
+				<TextView
+					android:id="@+id/txtApiKey"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="4dp" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnCopyKey"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="@string/copy_header_value" />
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="12dp"
+					android:text="@string/json_body_template_title"
+					android:textStyle="bold" />
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editJsonTemplatePreview"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:inputType="textMultiLine"
+						android:minLines="8"
+						android:textIsSelectable="true" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnSaveJsonTemplate"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="@string/save_json_template" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnCopyJsonTemplate"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="@string/copy_json_template" />
+			</LinearLayout>
+		</com.google.android.material.card.MaterialCardView>
+
+		<com.google.android.material.card.MaterialCardView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="16dp">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:padding="12dp">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/default_settings_title"
+					android:textStyle="bold" />
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:id="@+id/inputLayoutPageSize"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editDefaultPageSize"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/default_page_size_hint"
+						android:inputType="number" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.materialswitch.MaterialSwitch
+					android:id="@+id/switchDefaultAutoRefresh"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp"
+					android:text="@string/default_auto_refresh" />
+
+				<com.google.android.material.materialswitch.MaterialSwitch
+					android:id="@+id/switchDefaultFreshnessAnnouncement"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="4dp"
+					android:text="@string/default_freshness_announce" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnSaveDefaults"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp"
+					android:text="@string/save_defaults" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnResetDefaults"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="@string/reset_defaults" />
+			</LinearLayout>
+		</com.google.android.material.card.MaterialCardView>
+
+		<com.google.android.material.card.MaterialCardView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="16dp">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:padding="12dp">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/filter_rules_title"
+					android:textStyle="bold" />
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editIncludeKeywords"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/filter_include_hint"
+						android:inputType="textMultiLine" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.textfield.TextInputLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/editExcludeKeywords"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/filter_exclude_hint"
+						android:inputType="textMultiLine" />
+				</com.google.android.material.textfield.TextInputLayout>
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/btnSaveFilterRules"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="6dp"
+					android:text="@string/save_filter_rules" />
+			</LinearLayout>
+		</com.google.android.material.card.MaterialCardView>
+	</LinearLayout>
+</ScrollView>

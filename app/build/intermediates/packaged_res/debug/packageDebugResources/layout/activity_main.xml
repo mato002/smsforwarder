@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/topAppBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:title="@string/app_title" />
+
+        <!-- Status card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+        <TextView
+            android:id="@+id/txtPermissionStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/permission_status_placeholder" />
+
+        <TextView
+            android:id="@+id/txtSourceDevice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/source_device_masked" />
+
+                <TextView
+                    android:id="@+id/txtStats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/stats_placeholder" />
+
+        <TextView
+                    android:id="@+id/txtMonitoringState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+                    android:text="@string/monitoring_off" />
+
+        <TextView
+                    android:id="@+id/txtWebhookConfigState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+                    android:text="@string/webhook_not_configured" />
+
+                <TextView
+                    android:id="@+id/txtLastForward"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/last_forward_none" />
+
+        <TextView
+                    android:id="@+id/txtLastError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/last_error_none" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Actions -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRequestPermissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/request_permissions" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStartMonitoring"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/start_monitoring" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStopMonitoring"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/stop_monitoring" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRefreshStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/refresh_stats" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestWebhook"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/test_webhook" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetryPendingNow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/retry_pending_now" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenOutbox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/open_outbox" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenFailedQueue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/open_failed_queue" />
+
+        <!-- Defaults moved to Settings screen -->
+
+    </LinearLayout>
+</ScrollView>

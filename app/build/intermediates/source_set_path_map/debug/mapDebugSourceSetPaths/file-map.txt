@@ -1,0 +1,48 @@
+com.example.smsforwarder.app-pngs-0 C:\SmsForwarderApp\app\build\generated\res\pngs\debug
+com.example.smsforwarder.app-resValues-1 C:\SmsForwarderApp\app\build\generated\res\resValues\debug
+com.example.smsforwarder.app-packageDebugResources-2 C:\SmsForwarderApp\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.smsforwarder.app-packageDebugResources-3 C:\SmsForwarderApp\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.smsforwarder.app-debug-4 C:\SmsForwarderApp\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.smsforwarder.app-debug-5 C:\SmsForwarderApp\app\src\debug\res
+com.example.smsforwarder.app-main-6 C:\SmsForwarderApp\app\src\main\res
+com.example.smsforwarder.app-sqlite-2.4.0-7 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\00fc29842cb6d09cc2973e0bd38d0434\transformed\sqlite-2.4.0\res
+com.example.smsforwarder.app-room-runtime-2.6.1-8 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\0c5a38ba3c392f31d3be5a0570d13965\transformed\room-runtime-2.6.1\res
+com.example.smsforwarder.app-jetified-activity-1.9.1-9 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\0f6c4917b7fb6549e5baf246670224b1\transformed\jetified-activity-1.9.1\res
+com.example.smsforwarder.app-jetified-core-ktx-1.13.1-10 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\17e881c9b5152f5360f797589882d862\transformed\jetified-core-ktx-1.13.1\res
+com.example.smsforwarder.app-jetified-annotation-experimental-1.4.0-11 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\1fb84be300f60620cceb62fa382b0ec4\transformed\jetified-annotation-experimental-1.4.0\res
+com.example.smsforwarder.app-coordinatorlayout-1.1.0-12 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\3130a12e0256cae90f90411d71c204d9\transformed\coordinatorlayout-1.1.0\res
+com.example.smsforwarder.app-cardview-1.0.0-13 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\37084d0ab26d5d8b733b568fee0bb867\transformed\cardview-1.0.0\res
+com.example.smsforwarder.app-jetified-emoji2-views-helper-1.2.0-14 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\3884fb15d5f54730806eb1fe7377ce5e\transformed\jetified-emoji2-views-helper-1.2.0\res
+com.example.smsforwarder.app-jetified-customview-poolingcontainer-1.0.0-15 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\38ca211d8751ac2ac6e40ead4be0325c\transformed\jetified-customview-poolingcontainer-1.0.0\res
+com.example.smsforwarder.app-material-1.12.0-16 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\41721bf7ff32a8f6e38ff4f023c92de0\transformed\material-1.12.0\res
+com.example.smsforwarder.app-jetified-lifecycle-livedata-core-ktx-2.8.3-17 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\4173f4469df48dace84fcd04f2b25f43\transformed\jetified-lifecycle-livedata-core-ktx-2.8.3\res
+com.example.smsforwarder.app-appcompat-1.6.1-18 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\48bbd1f65f78fda6904d0b0b63262b0a\transformed\appcompat-1.6.1\res
+com.example.smsforwarder.app-work-runtime-2.9.1-19 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\56c8c6608413de46ef5ed252867723c6\transformed\work-runtime-2.9.1\res
+com.example.smsforwarder.app-jetified-lifecycle-viewmodel-ktx-2.8.3-20 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\5a8ed1aa8caaf9001f745685f1051369\transformed\jetified-lifecycle-viewmodel-ktx-2.8.3\res
+com.example.smsforwarder.app-lifecycle-livedata-core-2.8.3-21 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\5d75f41bb0a0dbeb0428a799d588014e\transformed\lifecycle-livedata-core-2.8.3\res
+com.example.smsforwarder.app-jetified-lifecycle-runtime-ktx-release-22 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\5e4a4abc83a645660439802f97ad1560\transformed\jetified-lifecycle-runtime-ktx-release\res
+com.example.smsforwarder.app-jetified-activity-ktx-1.9.1-23 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\6752b66f6020ec8f305ffbaa9239d538\transformed\jetified-activity-ktx-1.9.1\res
+com.example.smsforwarder.app-swiperefreshlayout-1.1.0-24 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\69e47568bfad924eeeecd22f7b47c51f\transformed\swiperefreshlayout-1.1.0\res
+com.example.smsforwarder.app-jetified-lifecycle-viewmodel-savedstate-2.8.3-25 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\6f44e99963acd6c2f6737a55486b89ab\transformed\jetified-lifecycle-viewmodel-savedstate-2.8.3\res
+com.example.smsforwarder.app-transition-1.5.0-26 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\7453cb1ce636856e301f8e29b6ba6513\transformed\transition-1.5.0\res
+com.example.smsforwarder.app-jetified-room-ktx-2.6.1-27 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\77a901e07e0f85681db52741a216c304\transformed\jetified-room-ktx-2.6.1\res
+com.example.smsforwarder.app-jetified-profileinstaller-1.3.1-28 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\7acb3c52ab1dc831eec810d39729b8e1\transformed\jetified-profileinstaller-1.3.1\res
+com.example.smsforwarder.app-jetified-lifecycle-service-2.8.3-29 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\8690c4c3a80267a0cb42d5fe30cc93ee\transformed\jetified-lifecycle-service-2.8.3\res
+com.example.smsforwarder.app-drawerlayout-1.1.1-30 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\89f2f4aefbf8a807aa9361ac036ba55c\transformed\drawerlayout-1.1.1\res
+com.example.smsforwarder.app-fragment-1.3.6-31 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\8ea18584e3653b817823871e85c98440\transformed\fragment-1.3.6\res
+com.example.smsforwarder.app-jetified-lifecycle-viewmodel-release-32 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\92a2b87db4498c9dde9bdd77e854c825\transformed\jetified-lifecycle-viewmodel-release\res
+com.example.smsforwarder.app-core-1.13.1-33 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\ae343d38f2824a605fd7c3df73e304f3\transformed\core-1.13.1\res
+com.example.smsforwarder.app-sqlite-framework-2.4.0-34 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\b5e61f622df742c892c19f03dead9372\transformed\sqlite-framework-2.4.0\res
+com.example.smsforwarder.app-jetified-lifecycle-runtime-release-35 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\b65c1b2ff568c9be6c64459601e147d3\transformed\jetified-lifecycle-runtime-release\res
+com.example.smsforwarder.app-recyclerview-1.3.2-36 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\c234a679ddcbac98033fccc894cc2a99\transformed\recyclerview-1.3.2\res
+com.example.smsforwarder.app-jetified-lifecycle-process-2.8.3-37 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\c303fb0c6b9560a260314500c549b5be\transformed\jetified-lifecycle-process-2.8.3\res
+com.example.smsforwarder.app-core-runtime-2.2.0-38 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\c3bda835f53665066dfcf9f8cec40911\transformed\core-runtime-2.2.0\res
+com.example.smsforwarder.app-constraintlayout-2.0.1-39 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\c89eb2cf18dc720432d61037c29c95c1\transformed\constraintlayout-2.0.1\res
+com.example.smsforwarder.app-jetified-savedstate-1.2.1-40 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\d56bcb40477039cb489c90e376bab76d\transformed\jetified-savedstate-1.2.1\res
+com.example.smsforwarder.app-jetified-viewpager2-1.1.0-beta02-41 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\da0e8eb4c89cce7625c424ad59913f69\transformed\jetified-viewpager2-1.1.0-beta02\res
+com.example.smsforwarder.app-jetified-emoji2-1.2.0-42 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\e378c3f237a173e44a3f8273200604a7\transformed\jetified-emoji2-1.2.0\res
+com.example.smsforwarder.app-jetified-appcompat-resources-1.6.1-43 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\e604712ce27ae844a58232010714796f\transformed\jetified-appcompat-resources-1.6.1\res
+com.example.smsforwarder.app-jetified-startup-runtime-1.1.1-44 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\f487777e18ed72e0f8bff86cfda65016\transformed\jetified-startup-runtime-1.1.1\res
+com.example.smsforwarder.app-lifecycle-livedata-2.8.3-45 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\f9abcae7bf7fbdfe672627c32f1c3c8d\transformed\lifecycle-livedata-2.8.3\res
+com.example.smsforwarder.app-jetified-savedstate-ktx-1.2.1-46 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\fc757d36ea854554e805a506d7557101\transformed\jetified-savedstate-ktx-1.2.1\res
+com.example.smsforwarder.app-work-runtime-ktx-2.9.1-47 C:\Users\DELL USER\.gradle\caches\9.0.0\transforms\fd626e09651c8b2e581ecbb2215d7144\transformed\work-runtime-ktx-2.9.1\res
