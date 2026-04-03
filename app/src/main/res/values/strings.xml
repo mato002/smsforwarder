@@ -120,6 +120,10 @@ Raw message:
     <string name="filter_rules_title">SMS Filter Rules</string>
     <string name="filter_include_hint">Include keywords (comma-separated)</string>
     <string name="filter_exclude_hint">Exclude keywords (comma-separated)</string>
+    <string name="filter_allowed_senders_hint">Allowed sender IDs (comma-separated), e.g. MPESA,EQUITY</string>
     <string name="save_filter_rules">Save Filter Rules</string>
     <string name="filter_rules_saved">Filter rules saved</string>
+    <string name="sync_existing_sms">Sync Existing SMS</string>
+    <string name="sync_requires_sms_permission">READ_SMS permission is required to sync existing messages</string>
+    <string name="sync_existing_sms_result">Synced %1$d new payment message(s) from inbox</string>
 </resources>

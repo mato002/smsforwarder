@@ -3,6 +3,7 @@ package com.example.smsforwarder.receiver
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.content.ContextCompat
 import com.example.smsforwarder.service.SmsForegroundService
 
@@ -11,10 +12,14 @@ class BootReceiver : BroadcastReceiver() {
         when (intent?.action) {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_LOCKED_BOOT_COMPLETED -> {
-                ContextCompat.startForegroundService(
-                    context,
-                    Intent(context, SmsForegroundService::class.java)
-                )
+                try {
+                    ContextCompat.startForegroundService(
+                        context,
+                        Intent(context, SmsForegroundService::class.java)
+                    )
+                } catch (t: Throwable) {
+                    Log.e("BootReceiver", "Failed to start foreground service at boot: ${t.message}", t)
+                }
             }
         }
     }

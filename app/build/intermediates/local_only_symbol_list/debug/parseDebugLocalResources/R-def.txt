@@ -4,6 +4,7 @@ id action_outbox
 id action_settings
 id action_start
 id action_stop
+id action_sync_existing_sms
 id btnApplyDefaultsNow
 id btnCopy
 id btnCopyJsonTemplate
@@ -27,8 +28,10 @@ id btnSaveJsonTemplate
 id btnSaveWebhookConfig
 id btnStartMonitoring
 id btnStopMonitoring
+id btnSyncExistingSms
 id btnTestWebhook
 id btnToggleAutoRefresh
+id editAllowedSenderIds
 id editDefaultPageSize
 id editEndpoint
 id editExcludeKeywords
@@ -78,6 +81,7 @@ layout activity_outbox
 layout activity_settings
 layout item_outbox
 menu menu_main
+menu menu_outbox
 string api_endpoint_placeholder
 string api_endpoint_value
 string api_key_label
@@ -116,6 +120,7 @@ string failed_count_placeholder
 string failed_count_value
 string failed_item_details_template
 string failed_item_details_title
+string filter_allowed_senders_hint
 string filter_exclude_hint
 string filter_include_hint
 string filter_rules_saved
@@ -186,6 +191,9 @@ string state_on
 string stats_placeholder
 string stats_value
 string stop_monitoring
+string sync_existing_sms
+string sync_existing_sms_result
+string sync_requires_sms_permission
 string test_webhook
 string webhook_config_title
 string webhook_configured

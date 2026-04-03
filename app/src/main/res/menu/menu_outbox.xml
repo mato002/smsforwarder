@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<item
+		android:id="@+id/action_sync_existing_sms"
+		android:title="@string/sync_existing_sms"
+		android:icon="@android:drawable/ic_menu_rotate"
+		android:showAsAction="always" />
+</menu>

@@ -86,25 +86,29 @@ class ForwardWorker(
                 }
 
                 response.code() == 429 || response.code() in 500..599 -> {
+                    val rawBody = try { response.errorBody()?.string().orEmpty() } catch (_: Throwable) { "" }
+                    val snippet = rawBody.replace("\\s+".toRegex(), " ").take(160).ifBlank { "no body" }
                     dao.markRetryById(
                         id = record.id,
                         status = DeliveryStatus.RETRYING,
                         attemptCount = record.attemptCount + 1,
-                        lastError = "Retryable HTTP ${response.code()}",
+                        lastError = "Retryable HTTP ${response.code()} ($snippet)",
                         updatedAt = System.currentTimeMillis()
                     )
-                    ForwardingHealthStore.recordError(applicationContext, "Retryable HTTP ${response.code()}")
+                    ForwardingHealthStore.recordError(applicationContext, "Retryable HTTP ${response.code()} ($snippet)")
                     Result.retry()
                 }
 
                 else -> {
+                    val rawBody = try { response.errorBody()?.string().orEmpty() } catch (_: Throwable) { "" }
+                    val snippet = rawBody.replace("\\s+".toRegex(), " ").take(160).ifBlank { "no body" }
                     dao.markPermanentFailureById(
                         id = record.id,
                         status = DeliveryStatus.FAILED_PERMANENT,
-                        lastError = "Permanent HTTP ${response.code()}",
+                        lastError = "Permanent HTTP ${response.code()} ($snippet)",
                         updatedAt = System.currentTimeMillis()
                     )
-                    ForwardingHealthStore.recordError(applicationContext, "Permanent HTTP ${response.code()}")
+                    ForwardingHealthStore.recordError(applicationContext, "Permanent HTTP ${response.code()} ($snippet)")
                     Result.failure()
                 }
             }

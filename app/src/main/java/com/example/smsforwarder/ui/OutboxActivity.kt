@@ -1,17 +1,24 @@
 package com.example.smsforwarder.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.Telephony
 import android.text.Editable
 import android.text.TextWatcher
 import android.widget.*
 import androidx.activity.ComponentActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.example.smsforwarder.data.SmsOutboxEntity
 import com.example.smsforwarder.R
+import com.example.smsforwarder.config.SmsFilterRulesStore
 import com.example.smsforwarder.data.AppDatabase
 import com.example.smsforwarder.data.model.OutboxListItem
 import com.example.smsforwarder.model.DeliveryStatus
+import com.example.smsforwarder.util.DeviceIdentity
+import com.example.smsforwarder.util.SmsRules
 import com.example.smsforwarder.worker.WorkScheduler
 import com.google.android.material.appbar.MaterialToolbar
 import kotlinx.coroutines.Dispatchers
@@ -40,9 +47,19 @@ class OutboxActivity : ComponentActivity() {
 		txtCount = findViewById(R.id.txtOutboxCount)
 		editSearch = findViewById(R.id.editSearchOutbox)
 		spinnerStatus = findViewById(R.id.spinnerStatus)
+		findViewById<Button>(R.id.btnSyncExistingSms).setOnClickListener { syncExistingSms() }
 
 		topBar.setNavigationIcon(android.R.drawable.ic_menu_close_clear_cancel)
 		topBar.setNavigationOnClickListener { finish() }
+		topBar.setOnMenuItemClickListener { item ->
+			when (item.itemId) {
+				R.id.action_sync_existing_sms -> {
+					syncExistingSms()
+					true
+				}
+				else -> false
+			}
+		}
 
 		spinnerStatus.adapter = ArrayAdapter(
 			this,
@@ -187,6 +204,99 @@ class OutboxActivity : ComponentActivity() {
 			}
 			Toast.makeText(this@OutboxActivity, R.string.requeued_one, Toast.LENGTH_SHORT).show()
 			refresh()
+		}
+	}
+
+	private fun syncExistingSms() {
+		if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_SMS) != PackageManager.PERMISSION_GRANTED) {
+			Toast.makeText(this, R.string.sync_requires_sms_permission, Toast.LENGTH_LONG).show()
+			return
+		}
+		lifecycleScope.launch {
+			swipeRefresh.isRefreshing = true
+			try {
+				val inserted = withContext(Dispatchers.IO) {
+					val appContext = applicationContext
+					val dao = AppDatabase.get(appContext).outboxDao()
+					val filterRules = SmsFilterRulesStore.load(appContext)
+					val includeKeywords = filterRules.includeCsv.split(",").map { it.trim() }.filter { it.isNotBlank() }
+					val excludeKeywords = filterRules.excludeCsv.split(",").map { it.trim() }.filter { it.isNotBlank() }
+					val allowedSenders = filterRules.allowedSendersCsv.split(",").map { it.trim() }.filter { it.isNotBlank() }
+					val sourceDevice = DeviceIdentity.getOrCreateSourceDevice(appContext)
+					var insertedCount = 0
+
+					val projection = arrayOf(
+						Telephony.Sms.ADDRESS,
+						Telephony.Sms.BODY,
+						Telephony.Sms.DATE
+					)
+					val sortOrder = "${Telephony.Sms.DATE} DESC LIMIT 500"
+					appContext.contentResolver.query(
+						Telephony.Sms.Inbox.CONTENT_URI,
+						projection,
+						null,
+						null,
+						sortOrder
+					)?.use { cursor ->
+						val idxAddress = cursor.getColumnIndex(Telephony.Sms.ADDRESS)
+						val idxBody = cursor.getColumnIndex(Telephony.Sms.BODY)
+						val idxDate = cursor.getColumnIndex(Telephony.Sms.DATE)
+						while (cursor.moveToNext()) {
+							if (idxAddress < 0 || idxBody < 0 || idxDate < 0) continue
+							val sender = cursor.getString(idxAddress).orEmpty()
+							val body = cursor.getString(idxBody).orEmpty()
+							val dateMillis = cursor.getLong(idxDate)
+							if (sender.isBlank() || body.isBlank()) continue
+
+							val senderAllowed = if (allowedSenders.isEmpty()) {
+								SmsRules.isAllowedSender(sender)
+							} else {
+								SmsRules.isAllowedSender(sender, allowedSenders)
+							}
+							if (!senderAllowed) continue
+
+							val isEquity = sender.lowercase().contains("equity")
+							val isIncoming = if (isEquity) {
+								when {
+									SmsRules.looksLikeOutgoingEquity(body) -> false
+									SmsRules.looksLikeIncomingEquity(body) -> true
+									else -> SmsRules.isPaymentMessageWithRules(body, includeKeywords, excludeKeywords)
+								}
+							} else {
+								SmsRules.isPaymentMessageWithRules(body, includeKeywords, excludeKeywords)
+							}
+							if (!isIncoming) continue
+
+							val receivedAtIso = SmsRules.toIsoUtc(dateMillis)
+							val fingerprint = SmsRules.buildFingerprint(sender, receivedAtIso, body)
+							val insertResult = dao.insert(
+								SmsOutboxEntity(
+									fingerprint = fingerprint,
+									provider = SmsRules.detectProvider(sender, body),
+									sourceDevice = sourceDevice,
+									senderPhone = sender,
+									receivedAt = receivedAtIso,
+									rawMessage = body,
+									status = DeliveryStatus.PENDING
+								)
+							)
+							if (insertResult != -1L) {
+								WorkScheduler.scheduleForward(appContext, fingerprint)
+								insertedCount++
+							}
+						}
+					}
+					insertedCount
+				}
+				Toast.makeText(
+					this@OutboxActivity,
+					getString(R.string.sync_existing_sms_result, inserted),
+					Toast.LENGTH_LONG
+				).show()
+				refresh()
+			} finally {
+				swipeRefresh.isRefreshing = false
+			}
 		}
 	}
 }

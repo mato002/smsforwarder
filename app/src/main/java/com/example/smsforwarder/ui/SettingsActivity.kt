@@ -56,6 +56,7 @@ class SettingsActivity : ComponentActivity() {
 		val btnResetDefaults = findViewById<MaterialButton>(R.id.btnResetDefaults)
 		val editIncludeKeywords = findViewById<TextInputEditText>(R.id.editIncludeKeywords)
 		val editExcludeKeywords = findViewById<TextInputEditText>(R.id.editExcludeKeywords)
+		val editAllowedSenderIds = findViewById<TextInputEditText>(R.id.editAllowedSenderIds)
 		val btnSaveFilterRules = findViewById<MaterialButton>(R.id.btnSaveFilterRules)
 
 		val forwardingConfig = ForwardingConfigStore.load(this)
@@ -70,6 +71,7 @@ class SettingsActivity : ComponentActivity() {
 		val filterRules = SmsFilterRulesStore.load(this)
 		editIncludeKeywords.setText(filterRules.includeCsv)
 		editExcludeKeywords.setText(filterRules.excludeCsv)
+		editAllowedSenderIds.setText(filterRules.allowedSendersCsv)
 
 		btnSaveWebhookConfig.setOnClickListener {
 			val endpoint = editEndpoint.text?.toString()?.trim().orEmpty()
@@ -126,7 +128,8 @@ class SettingsActivity : ComponentActivity() {
 				this,
 				SmsFilterRules(
 					includeCsv = editIncludeKeywords.text?.toString().orEmpty(),
-					excludeCsv = editExcludeKeywords.text?.toString().orEmpty()
+					excludeCsv = editExcludeKeywords.text?.toString().orEmpty(),
+					allowedSendersCsv = editAllowedSenderIds.text?.toString().orEmpty()
 				)
 			)
 			Toast.makeText(this, R.string.filter_rules_saved, Toast.LENGTH_SHORT).show()

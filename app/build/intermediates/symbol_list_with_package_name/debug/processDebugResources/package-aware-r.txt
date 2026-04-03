@@ -3078,6 +3078,7 @@ id action_outbox
 id action_settings
 id action_start
 id action_stop
+id action_sync_existing_sms
 id action_text
 id actions
 id activity_chooser_view_content
@@ -3125,6 +3126,7 @@ id btnSaveJsonTemplate
 id btnSaveWebhookConfig
 id btnStartMonitoring
 id btnStopMonitoring
+id btnSyncExistingSms
 id btnTestWebhook
 id btnToggleAutoRefresh
 id buttonPanel
@@ -3187,6 +3189,7 @@ id easeIn
 id easeInOut
 id easeOut
 id edge
+id editAllowedSenderIds
 id editDefaultPageSize
 id editEndpoint
 id editExcludeKeywords
@@ -3736,6 +3739,7 @@ layout select_dialog_multichoice_material
 layout select_dialog_singlechoice_material
 layout support_simple_spinner_dropdown_item
 menu menu_main
+menu menu_outbox
 plurals mtrl_badge_content_description
 string abc_action_bar_home_description
 string abc_action_bar_up_description
@@ -3826,6 +3830,7 @@ string failed_count_placeholder
 string failed_count_value
 string failed_item_details_template
 string failed_item_details_title
+string filter_allowed_senders_hint
 string filter_exclude_hint
 string filter_include_hint
 string filter_rules_saved
@@ -4011,6 +4016,9 @@ string stats_placeholder
 string stats_value
 string status_bar_notification_info_overflow
 string stop_monitoring
+string sync_existing_sms
+string sync_existing_sms_result
+string sync_requires_sms_permission
 string test_webhook
 string webhook_config_title
 string webhook_configured

@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
                     }
                     R.id.action_start -> {
                         Toast.makeText(this@MainActivity, "Starting monitoring…", Toast.LENGTH_SHORT).show()
-                        ContextCompat.startForegroundService(this@MainActivity, Intent(this@MainActivity, SmsForegroundService::class.java))
+                        startMonitoringSafely()
                         lifecycleScope.launch {
                             delay(300)
                             updateMonitoringUi()
@@ -108,7 +108,7 @@ class MainActivity : ComponentActivity() {
         findViewById<Button>(R.id.btnStartMonitoring).setOnClickListener {
             Toast.makeText(this, "Starting monitoring…", Toast.LENGTH_SHORT).show()
             Log.d(TAG, "btnStartMonitoring clicked")
-            ContextCompat.startForegroundService(this, Intent(this, SmsForegroundService::class.java))
+            startMonitoringSafely()
             lifecycleScope.launch {
                 delay(300)
                 updateMonitoringUi()
@@ -228,6 +228,27 @@ class MainActivity : ComponentActivity() {
         return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
     }
 
+    private fun startMonitoringSafely() {
+        try {
+            ContextCompat.startForegroundService(this, Intent(this, SmsForegroundService::class.java))
+        } catch (e: SecurityException) {
+            val message = "Cannot start monitoring: ${e.message ?: "permission denied"}"
+            Log.e(TAG, message, e)
+            ForwardingHealthStore.recordError(applicationContext, message)
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+        } catch (e: IllegalStateException) {
+            val message = "Cannot start monitoring now: ${e.message ?: "background start restricted"}"
+            Log.e(TAG, message, e)
+            ForwardingHealthStore.recordError(applicationContext, message)
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+        } catch (t: Throwable) {
+            val message = "Start monitoring failed: ${t.message ?: "unknown error"}"
+            Log.e(TAG, message, t)
+            ForwardingHealthStore.recordError(applicationContext, message)
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun refreshStats() {
         lifecycleScope.launch {
             val stats = withContext(Dispatchers.IO) {
@@ -302,7 +323,9 @@ class MainActivity : ComponentActivity() {
                         ForwardingHealthStore.recordSuccess(applicationContext)
                         getString(R.string.webhook_test_ok)
                     } else {
-                        val msg = "HTTP ${response.code()}"
+                        val errorBody = runCatching { response.errorBody()?.string().orEmpty() }.getOrDefault("")
+                        val details = errorBody.take(140).ifBlank { "no response body" }
+                        val msg = "HTTP ${response.code()} at ${config.baseUrl} ($details)"
                         ForwardingHealthStore.recordError(applicationContext, msg)
                         getString(R.string.webhook_test_fail, msg)
                     }

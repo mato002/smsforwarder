@@ -8,7 +8,9 @@
 		android:id="@+id/topAppBarOutbox"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:title="Outbox" />
+		android:title="Outbox"
+		xmlns:app="http://schemas.android.com/apk/res-auto"
+		app:menu="@menu/menu_outbox" />
 
 	<TextView
 		android:id="@+id/txtOutboxCount"
@@ -35,6 +37,17 @@
 			android:layout_height="wrap_content"
 			android:layout_marginLeft="8dp" />
 	</LinearLayout>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/btnSyncExistingSms"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="12dp"
+		android:layout_marginTop="8dp"
+		android:layout_marginRight="12dp"
+		android:backgroundTint="#6200EE"
+		android:textColor="@android:color/white"
+		android:text="@string/sync_existing_sms" />
 
 	<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 		android:id="@+id/swipeRefreshOutbox"
